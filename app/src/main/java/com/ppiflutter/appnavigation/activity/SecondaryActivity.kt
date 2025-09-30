@@ -20,7 +20,11 @@ class SecondaryActivity : AppCompatActivity() {
         setContentView(binding.root)
         applyInsets(binding)
 
-        if (intent.extras != null) binding.txtExtraMain.text = intent.getStringExtra(extraMain)
-        else binding.txtExtraMain.text = getString(R.string.secondary_default_text)
+        val stringExtra = intent.getStringExtra(extraMain)
+        if (stringExtra != null && !stringExtra.isEmpty()) {
+            binding.txtExtraMain.text = stringExtra
+        } else {
+            binding.txtExtraMain.text = getString(R.string.secondary_default_text)
+        }
     }
 }

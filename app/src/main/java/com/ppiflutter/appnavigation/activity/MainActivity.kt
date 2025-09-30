@@ -21,8 +21,11 @@ class MainActivity : AppCompatActivity() {
         applyInsets(bindind)
 
         bindind.btnSecondaryActivity.setOnClickListener {
+            val editText = bindind.edtUserInput.text
+            val userText = if (!editText.isEmpty()) editText.toString() else ""
+
             val intent = Intent(this, SecondaryActivity::class.java)
-            intent.putExtra(extraMain, "Hello, World!")
+            intent.putExtra(extraMain, userText)
             startActivity(intent)
         }
     }

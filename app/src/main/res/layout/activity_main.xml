@@ -7,6 +7,18 @@
     android:layout_height="match_parent"
     tools:context=".activity.MainActivity">
 
+    <EditText
+        android:id="@+id/edt_user_input"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:hint="@string/write_something"
+        android:textSize="24sp"
+        app:layout_constraintBottom_toTopOf="@id/btn_secondary_activity"
+        app:layout_constraintEnd_toEndOf="@id/btn_secondary_activity"
+        app:layout_constraintStart_toStartOf="@id/btn_secondary_activity" />
+
+
     <Button
         android:id="@+id/btn_secondary_activity"
         android:layout_width="wrap_content"
