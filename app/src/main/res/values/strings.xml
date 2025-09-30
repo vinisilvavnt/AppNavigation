@@ -1,4 +1,5 @@
 <resources>
     <string name="app_name">AppNavigation</string>
     <string name="go_to_secondary_activity">SecondaryActivity</string>
+    <string name="secondary_default_text">Default text</string>
 </resources>

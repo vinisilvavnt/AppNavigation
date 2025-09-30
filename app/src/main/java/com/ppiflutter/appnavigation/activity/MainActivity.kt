@@ -5,6 +5,7 @@ import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import com.ppiflutter.appnavigation.activity.utils.applyInsets
+import com.ppiflutter.appnavigation.activity.utils.extraMain
 import com.ppiflutter.appnavigation.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
@@ -20,7 +21,9 @@ class MainActivity : AppCompatActivity() {
         applyInsets(bindind)
 
         bindind.btnSecondaryActivity.setOnClickListener {
-            startActivity(Intent(this, SecondaryActivity::class.java))
+            val intent = Intent(this, SecondaryActivity::class.java)
+            intent.putExtra(extraMain, "Hello, World!")
+            startActivity(intent)
         }
     }
 }
