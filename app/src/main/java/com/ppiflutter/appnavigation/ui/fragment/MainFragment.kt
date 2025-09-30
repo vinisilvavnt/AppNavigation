@@ -9,6 +9,8 @@ import androidx.core.net.toUri
 import androidx.fragment.app.Fragment
 import com.ppiflutter.appnavigation.R
 import com.ppiflutter.appnavigation.databinding.FragmentMainBinding
+import com.ppiflutter.appnavigation.ui.utils.extraMain
+import com.ppiflutter.appnavigation.ui.utils.transaction
 
 class MainFragment : Fragment() {
 
@@ -29,16 +31,18 @@ class MainFragment : Fragment() {
 
 
         binding.btnSecondaryActivity.setOnClickListener {
-//            val editText = binding.edtUserInput.text
-//            val userText = if (!editText.isEmpty()) editText.toString() else ""
-//
-//            val intent = Intent(requireActivity(), SecondaryActivity::class.java)
-//            intent.putExtra(extraMain, userText)
-//            startActivity(intent)
+            val editText = binding.edtUserInput.text
+            val userText = if (!editText.isEmpty()) editText.toString() else ""
 
-            parentFragmentManager.beginTransaction().apply {
-                replace(R.id.container_activity, SecondaryFragment())
-            }.commit()
+            val fragment = SecondaryFragment().apply {
+                arguments = Bundle().apply {
+                    putString(extraMain, userText)
+                }
+            }
+
+            parentFragmentManager.transaction {
+                replace(R.id.container_activity, fragment)
+            }
         }
 
         binding.btnSendSms.setOnClickListener {
