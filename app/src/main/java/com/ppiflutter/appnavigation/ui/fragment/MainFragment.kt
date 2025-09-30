@@ -2,15 +2,13 @@ package com.ppiflutter.appnavigation.ui.fragment
 
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.net.toUri
 import androidx.fragment.app.Fragment
+import com.ppiflutter.appnavigation.R
 import com.ppiflutter.appnavigation.databinding.FragmentMainBinding
-import com.ppiflutter.appnavigation.ui.activity.SecondaryActivity
-import com.ppiflutter.appnavigation.ui.activity.utils.extraMain
 
 class MainFragment : Fragment() {
 
@@ -23,8 +21,6 @@ class MainFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
         _binding = FragmentMainBinding.inflate(inflater, container, false)
-        Log.d("vntvisi", "onCreateView: $_binding")
-        Log.d("vntvisi", "onCreateView: $binding")
         return binding.root
     }
 
@@ -33,12 +29,16 @@ class MainFragment : Fragment() {
 
 
         binding.btnSecondaryActivity.setOnClickListener {
-            val editText = binding.edtUserInput.text
-            val userText = if (!editText.isEmpty()) editText.toString() else ""
+//            val editText = binding.edtUserInput.text
+//            val userText = if (!editText.isEmpty()) editText.toString() else ""
+//
+//            val intent = Intent(requireActivity(), SecondaryActivity::class.java)
+//            intent.putExtra(extraMain, userText)
+//            startActivity(intent)
 
-            val intent = Intent(requireActivity(), SecondaryActivity::class.java)
-            intent.putExtra(extraMain, userText)
-            startActivity(intent)
+            parentFragmentManager.beginTransaction().apply {
+                replace(R.id.container_activity, SecondaryFragment())
+            }.commit()
         }
 
         binding.btnSendSms.setOnClickListener {
