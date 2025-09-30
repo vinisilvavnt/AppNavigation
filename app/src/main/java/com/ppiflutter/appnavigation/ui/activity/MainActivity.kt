@@ -21,7 +21,7 @@ class MainActivity : AppCompatActivity() {
         applyInsets(binding)
 
         supportFragmentManager.transaction {
-            add(binding.containerActivity.id, MainFragment())
+            add(binding.containerActivity.id, MainFragment(), "main")
         }
     }
 }

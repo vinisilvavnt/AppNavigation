@@ -41,6 +41,7 @@ class MainFragment : Fragment() {
             }
 
             parentFragmentManager.transaction {
+                addToBackStack("main")
                 replace(R.id.container_activity, fragment)
             }
         }
