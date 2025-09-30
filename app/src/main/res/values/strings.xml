@@ -3,4 +3,5 @@
     <string name="go_to_secondary_activity">SecondaryActivity</string>
     <string name="secondary_default_text">Default text</string>
     <string name="write_something">Write something!</string>
+    <string name="send_sms">Send SMS</string>
 </resources>
