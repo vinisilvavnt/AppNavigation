@@ -1,4 +1,4 @@
-package com.ppiflutter.appnavigation.activity.utils
+package com.ppiflutter.appnavigation.ui.activity.utils
 
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat

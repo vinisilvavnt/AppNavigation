@@ -1,12 +1,12 @@
-package com.ppiflutter.appnavigation.activity
+package com.ppiflutter.appnavigation.ui.activity
 
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import com.ppiflutter.appnavigation.R
-import com.ppiflutter.appnavigation.activity.utils.applyInsets
-import com.ppiflutter.appnavigation.activity.utils.extraMain
 import com.ppiflutter.appnavigation.databinding.ActivitySecondaryBinding
+import com.ppiflutter.appnavigation.ui.activity.utils.applyInsets
+import com.ppiflutter.appnavigation.ui.activity.utils.extraMain
 
 class SecondaryActivity : AppCompatActivity() {
 
