@@ -7,7 +7,6 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.ppiflutter.appnavigation.R
 import com.ppiflutter.appnavigation.databinding.FragmentSecondaryBinding
-import com.ppiflutter.appnavigation.ui.utils.extraMain
 
 class SecondaryFragment : Fragment() {
 
@@ -26,11 +25,10 @@ class SecondaryFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        arguments?.let { args ->
-            val stringExtra = args.getString(extraMain) ?: ""
-            binding.txtExtraMain.text = stringExtra.ifEmpty {
-                getString(R.string.secondary_default_text)
-            }
-        }
+        binding.txtExtraMain.text =
+            arguments
+                ?.getString("userText") // if args, then try the args key
+                ?.ifEmpty { getString(R.string.secondary_default_text) } // if key is empty, then use default string
+                ?: "" // if this call ends up being null, then use an empty string
     }
 }
