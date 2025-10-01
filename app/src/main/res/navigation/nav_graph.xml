@@ -20,5 +20,11 @@
         android:id="@+id/secondaryFragment"
         android:name="com.ppiflutter.appnavigation.ui.fragment.SecondaryFragment"
         android:label="SecondaryFragment"
-        tools:layout="@layout/fragment_secondary" />
+        tools:layout="@layout/fragment_secondary">
+
+        <argument
+            android:name="userText"
+            android:defaultValue=""
+            app:argType="string" />
+    </fragment>
 </navigation>

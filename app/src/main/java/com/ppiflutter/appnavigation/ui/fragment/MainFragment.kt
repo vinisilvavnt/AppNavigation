@@ -7,10 +7,8 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.net.toUri
 import androidx.fragment.app.Fragment
-import com.ppiflutter.appnavigation.R
+import androidx.navigation.fragment.findNavController
 import com.ppiflutter.appnavigation.databinding.FragmentMainBinding
-import com.ppiflutter.appnavigation.ui.utils.extraMain
-import com.ppiflutter.appnavigation.ui.utils.transaction
 
 class MainFragment : Fragment() {
 
@@ -34,16 +32,10 @@ class MainFragment : Fragment() {
             val editText = binding.edtUserInput.text
             val userText = if (!editText.isEmpty()) editText.toString() else ""
 
-            val fragment = SecondaryFragment().apply {
-                arguments = Bundle().apply {
-                    putString(extraMain, userText)
-                }
-            }
-
-            parentFragmentManager.transaction {
-                addToBackStack("main")
-                replace(R.id.container_activity, fragment)
-            }
+            val action = MainFragmentDirections.actionMainFragmentToSecondaryFragment(
+                userText = userText
+            )
+            findNavController().navigate(action)
         }
 
         binding.btnSendSms.setOnClickListener {
