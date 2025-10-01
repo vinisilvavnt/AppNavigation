@@ -10,6 +10,8 @@ import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.ppiflutter.appnavigation.databinding.FragmentMainBinding
 
+private const val NAME_SMS_BODY = "sms_body"
+
 class MainFragment : Fragment() {
 
     private var _binding: FragmentMainBinding? = null
@@ -27,27 +29,26 @@ class MainFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-
-        binding.btnSecondaryActivity.setOnClickListener {
-            val editText = binding.edtUserInput.text
-            val userText = if (!editText.isEmpty()) editText.toString() else ""
-
-            val action = MainFragmentDirections.actionMainFragmentToSecondaryFragment(
-                userText = userText
-            )
-            findNavController().navigate(action)
-        }
-
-        binding.btnSendSms.setOnClickListener {
-            sendSms(binding.edtUserInput.text.toString())
-        }
+        binding.btnSecondaryActivity.setOnClickListener { navigateToSecondaryFragment() }
+        binding.btnSendSms.setOnClickListener { sendSms() }
     }
 
-    private fun sendSms(text: String) {
+    private fun navigateToSecondaryFragment() {
+        val editText = binding.edtUserInput.text
+        val userText = if (!editText.isEmpty()) editText.toString() else ""
+
+        val action = MainFragmentDirections.actionMainFragmentToSecondaryFragment(
+            userText = userText
+        )
+        findNavController().navigate(action)
+    }
+
+    private fun sendSms() {
+        val text = binding.edtUserInput.text.toString()
         if (!text.isEmpty()) {
             val intent = Intent(Intent.ACTION_SENDTO)
             intent.setData("smsto:$text".toUri())
-            intent.putExtra("sms_body", "some message to $text")
+            intent.putExtra(NAME_SMS_BODY, "some message to $text")
             startActivity(intent)
         }
     }

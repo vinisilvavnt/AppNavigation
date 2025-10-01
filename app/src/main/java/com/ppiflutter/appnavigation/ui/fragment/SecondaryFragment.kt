@@ -10,6 +10,8 @@ import androidx.navigation.fragment.findNavController
 import com.ppiflutter.appnavigation.R
 import com.ppiflutter.appnavigation.databinding.FragmentSecondaryBinding
 
+private const val KEY_USER_TEXT = "userText"
+
 class SecondaryFragment : Fragment() {
 
     private var _binding: FragmentSecondaryBinding? = null
@@ -29,7 +31,7 @@ class SecondaryFragment : Fragment() {
 
         binding.txtExtraMain.text =
             arguments
-                ?.getString("userText") // if args, then try the args key
+                ?.getString(KEY_USER_TEXT) // if args, then try the args key
                 ?.ifEmpty { getString(R.string.secondary_default_text) } // if key is empty, then use default string
                 ?: "" // if this call ends up being null, then use an empty string
 
